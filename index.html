@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=fix2" />
+  <link rel="stylesheet" href="styles.css?v=student1" />
 </head>
 <body>
   <div id="app"></div>
@@ -18,14 +18,16 @@
       <input type="hidden" id="task-id" />
       <label class="field-label">Task name<input id="task-name" required maxlength="100" placeholder="What needs to get done?" /></label>
       <label class="field-label">Notes <span class="optional">Optional</span><textarea id="task-notes" rows="3" maxlength="500" placeholder="Add a little context…"></textarea></label>
-      <div class="form-row"><label class="field-label">Due date<input type="date" id="task-date" /></label><label class="field-label">Priority<select id="task-priority"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select></label></div>
+      <div class="form-row"><label class="field-label">Course or subject<input id="task-course" maxlength="60" placeholder="e.g. Data Structures" /></label><label class="field-label">Work type<select id="task-type"><option value="assignment">Assignment</option><option value="lab">Lab</option><option value="exam">Exam prep</option><option value="project">Project</option><option value="study">Study</option><option value="other">Other</option></select></label></div>
+<div class="form-row"><label class="field-label">Deadline<input type="date" id="task-date" /></label><label class="field-label">Estimated time<select id="task-estimate"><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60" selected>1 hour</option><option value="90">1 hour 30 minutes</option><option value="120">2 hours</option><option value="180">3 hours</option><option value="240">4 hours</option></select></label></div>
+<label class="field-label">Priority<select id="task-priority"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select></label>
       <label class="field-label">Subtasks <span class="optional">Press Enter to add</span><div class="subtask-entry"><input id="subtask-input" placeholder="Add a step…" /><button type="button" class="small-add" id="add-subtask">Add</button></div></label>
       <div id="subtask-draft-list" class="draft-list"></div>
       <div class="dialog-actions"><button type="button" class="btn-secondary" id="cancel-dialog">Cancel</button><button type="submit" class="btn-primary" id="save-task">Save task</button></div>
     </form>
   </dialog>
-  <script src="config.js?v=fix2"></script>
+  <script src="config.js?v=student1"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="app.js?v=fix2"></script>
+  <script src="app.js?v=student1"></script>
 </body>
 </html>
