@@ -1,11 +1,17 @@
 # Daymark Task Dashboard
 
-A lightweight browser dashboard for tracking tasks, deadlines, subtasks, and progress.
+A task dashboard for projects, deadlines, subtasks, and progress. Email/password accounts keep each person's workspace in Supabase so it follows them between devices.
+
+## Connect cloud accounts
+
+1. Create a Supabase project.
+2. In the Supabase SQL Editor, run [`supabase-setup.sql`](supabase-setup.sql). Row level security limits each signed-in person to their own workspace.
+3. In Supabase Authentication settings, enable email sign-in and add the website URL to the allowed redirect URLs. If email confirmation is on, new users must confirm their address before signing in.
+4. Put the project URL and publishable (or legacy `anon`) key in [`config.js`](config.js). Those two values are meant to be used by the public website. Never put a `service_role` or secret key in this project.
+5. Publish the updated files on GitHub Pages.
+
+The deployed website uses this project's public URL and publishable key. The old browser-only task list for an email is imported the first time that email creates an account, if no cloud workspace exists yet.
 
 ## Run locally
 
-Open `index.html` in a browser. Tasks are currently saved in that browser's local storage, separated by the email entered on the welcome screen.
-
-## Data storage
-
-This first version does not include account authentication or cloud syncing. Hosting the files on GitHub Pages makes the dashboard available online, but tasks remain in each browser until cloud authentication and a database are configured.
+Serve the folder from a local web server and open `index.html`. Cloud login needs the same Supabase project settings and the local URL added to Supabase's allowed redirect URLs.
