@@ -35,3 +35,42 @@
 .task-row>.status+.row-actions{display:block}
 }
 @media(max-width:440px){.main{padding:34px 10px 96px}.stats{gap:7px}.stat-card{padding:11px;min-height:90px}.stat-value{font-size:21px}.stat-sub{display:block;margin:3px 0 0}.task-meta{gap:5px}}
+
+/* Daily focus and workload planning */
+.student-plan{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(265px,.85fr);gap:14px;margin:0 0 24px}
+.plan-card{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 12px rgba(39,46,75,.02)}
+.plan-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px 13px;border-bottom:1px solid #f0f1f5}
+.focus-count{flex:none;padding:5px 8px;border-radius:999px;background:#f4f2ff;color:#6656d9;font-size:10px;font-weight:700}
+.focus-list{padding:0 16px}
+.focus-item{display:grid;grid-template-columns:18px minmax(0,1fr) minmax(145px,.72fr);align-items:center;gap:10px;min-height:65px;border-bottom:1px solid #f1f2f5}
+.focus-item:last-child{border-bottom:0}
+.focus-check{appearance:none;width:17px;height:17px;margin:0;border:1.5px solid #d4d8e1;border-radius:5px;background:#fff;cursor:pointer;position:relative}
+.focus-check:checked{background:var(--purple);border-color:var(--purple)}
+.focus-check:checked:after{content:'✓';position:absolute;inset:-1px 0 0 2px;color:#fff;font-size:12px;font-weight:700}
+.focus-open{min-width:0;display:grid;gap:4px;padding:8px 0;border:0;background:none;text-align:left;color:inherit}
+.focus-open:hover .focus-name{color:var(--purple)}
+.focus-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:700}
+.focus-meta{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#858d9d;font-size:10px}
+.focus-side{display:grid;gap:4px;text-align:right}
+.focus-due{font-size:10px;font-weight:700;color:#687286}
+.focus-due.today{color:var(--orange)}
+.focus-due.late{color:var(--red)}
+.focus-time{font-size:9px;color:#939aa8;text-transform:capitalize}
+.focus-empty{display:flex;align-items:center;gap:12px;padding:22px 18px;color:var(--green)}
+.focus-empty-mark{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:#eaf7f2;font-size:16px;font-weight:800}
+.focus-empty strong{font-size:12px;color:var(--ink)}
+.focus-empty p{margin:4px 0 0;color:#8d95a4;font-size:10px}
+.capacity-control{display:grid;gap:4px;color:#858d9d;font-size:9px;font-weight:600;text-align:right}
+.capacity-control select{height:29px;padding:0 23px 0 8px;border:1px solid var(--line);border-radius:7px;background:#fff;color:#4b5363;font-size:11px;font-weight:700}
+.workload-number{padding:17px 18px 8px;font:800 25px Manrope,sans-serif;letter-spacing:-.5px}
+.workload-number span{font:500 10px "DM Sans",sans-serif;letter-spacing:0;color:#9299a7}
+.workload-track{height:7px;margin:0 18px;background:#eceef3;border-radius:10px;overflow:hidden}
+.workload-track span{display:block;height:100%;background:var(--purple);border-radius:10px;transition:width .2s ease}
+.workload-track span.over{background:var(--red)}
+.workload-foot{display:flex;justify-content:space-between;gap:8px;margin:8px 18px 0;color:#9299a7;font-size:9px}
+.workload-message{margin:13px 18px 16px;padding:10px 11px;border-radius:8px;background:#f7f7fb;color:#727b8c;font-size:10px;line-height:1.45}
+.workload-message.warning{background:#fff5f1;color:#a34f4b}
+.workload-message strong{font-weight:800}
+@media(max-width:1050px){.student-plan{grid-template-columns:minmax(0,1.2fr) minmax(250px,.8fr)}}
+@media(max-width:770px){.student-plan{grid-template-columns:1fr;gap:10px;margin-bottom:17px}.plan-head{padding:14px 15px 12px}.focus-list{padding:0 13px}.focus-item{grid-template-columns:18px minmax(0,1fr) minmax(120px,.7fr);min-height:60px}}
+@media(max-width:440px){.plan-head{align-items:flex-start}.focus-count{font-size:9px}.focus-item{grid-template-columns:18px minmax(0,1fr);gap:7px 9px;padding:9px 0}.focus-open{padding:2px 0}.focus-side{grid-column:2;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px;text-align:left}.focus-time{font-size:9px}.capacity-control{font-size:8px}.workload-number{padding-top:14px}}
